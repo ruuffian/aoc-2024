@@ -2,7 +2,7 @@
 
 pkgs.mkShell {
     buildInputs = with pkgs; [
-      go gopls
+      go gopls delve
     ];
     env = {
       TEST="Hello there...";
