@@ -11,6 +11,9 @@ func main() {
 	printBanner()
 	fmt.Println("Starting day 1...")
 	days.Day1("inputs/1.txt")
+	printBanner()
+	fmt.Println("Starting day 2...")
+	days.Day2("inputs/2.txt")
 }
 
 func printBanner() { fmt.Println("******************************") }
