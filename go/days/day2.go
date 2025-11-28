@@ -34,24 +34,13 @@ func testReportWithDampener(report []int) bool {
 	for i < len(report)-1 {
 		diff := report[i+1] - report[i]
 		if abs(diff) < 1 || abs(diff) > 3 || sign*diff < 0 {
-			if i == 0 {
-				test1 := remove(report, i)
-				isValid := testReport(test1)
-				if isValid {
-					return isValid
-				}
-				test2 := remove(report, i+1)
-				isValid = isValid || testReport(test2)
-				return isValid
-			} else {
-				test1 := remove(report, i-1)
-				isValid := testReport(test1)
-				test2 := remove(report, i)
-				isValid = isValid || testReport(test2)
-				test3 := remove(report, i+1)
-				isValid = isValid || testReport(test3)
-				return isValid
+			isValid := false
+			if i != 0 {
+				isValid = testReport(remove(report, i-1))
 			}
+			isValid = isValid || testReport(remove(report, i))
+			isValid = isValid || testReport(remove(report, i+1))
+			return isValid
 		}
 		i++
 	}
